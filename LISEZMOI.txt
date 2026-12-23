@@ -1,0 +1,42 @@
+SITE STATIQUE — COMPLEXE SCOLAIRE FRÉDÉRIC MACAIRE (HTML5 + CSS3 + JavaScript)
+==============================================================================
+Aucun PHP, aucune base MySQL : le dossier peut être envoyé tel quel sur n'importe quel hébergement
+(GitHub Pages, Netlify, Vercel, cPanel…). Ouvrir index.html.
+
+PAGES : index, cycles, cycle-primaire / cycle-college / cycle-lycee, vie-scolaire, connexion,
+a-propos, enseignements, notre-personnel, mot-du-directeur, galerie, blog + 3 articles,
+contact, preinscription.
+
+FORMULAIRES (contact, pré-inscription) : enregistrés dans le navigateur (localStorage) grâce à
+assets/js/site-forms.js. Ils apparaissent dans le tableau de bord ouvert sur le même site et le même navigateur.
+Pour recevoir les demandes ailleurs, brancher un service (Formspree, Netlify Forms, etc.).
+
+TABLEAU DE BORD : admin/index.html (admin.js + admin.css), 100 % JavaScript.
+- 1re ouverture : création du compte administrateur (option : données fictives pour essayer).
+- Inscriptions, élèves, classes (listes imprimables, CSV), scolarités (dû − payé = reste),
+  paiements, reçus numérotés imprimables, années scolaires, pré-inscriptions, messages.
+- LIMITE IMPORTANTE : les données sont gardées dans le navigateur de l'ordinateur utilisé (pas de base
+  partagée entre plusieurs postes). Faire une sauvegarde régulière : Paramètres > Exporter (.json).
+  La protection par mot de passe est locale : elle ne remplace pas un vrai serveur sécurisé.
+- Le mot de passe est conservé chiffré (PBKDF2). Un seul compte administrateur.
+
+COORDONNÉES DU SITE (téléphone, e-mail, adresse) : actuellement des valeurs de test ; à remplacer
+directement dans les fichiers .html (rechercher « test@example.com » et « 01 00 00 00 00 »).
+
+
+TABLEAU DE BORD - ELEVES ET TRANCHES
+- Page Eleves : classe par classe (cartes avec anneau de recouvrement). Boutons Tous / Solder (soldes) / Non soldes.
+- Dans une classe : statut de chaque tranche (Paye, Partiel, Non paye, Non paye en retard) et boutons Payer, Solder, Restart (remise a zero), Restore (retablir), Modifier.
+- Les 3 tranches (40 %, 30 %, 30 %) ont chacune leur intervalle de dates (voir trDefs dans admin/admin.js).
+
+
+COMPTES ET ROLES (tableau de bord)
+- Directrice : acces complet (finances, inscriptions, utilisateurs, parametres). Le premier compte cree est la directrice.
+- Page Utilisateurs (directrice seulement) : creer les comptes Censeur, Surveillant, Securite.
+- Censeur : eleves, classes, pre-inscriptions. Surveillant : eleves, classes. Securite : liste des eleves. Aucun ne voit les finances.
+
+== Événements et billets (nouveau) ==
+- Page publique : evenements.html (billetterie). Choix de l'événement, nombre de billets, coordonnées, paiement (MTN MoMo, Moov Money, Celtiis Cash, carte) puis billets avec référence FM-XXXXXX, à imprimer ou télécharger.
+- ATTENTION : le paiement est SIMULÉ (mode test). Pour encaisser réellement, brancher un prestataire (FedaPay, Kkiapay...) avec les clés du compte marchand de l'école, dans assets/js/evenements.js (fonction pay()).
+- Données dans le navigateur : fm_events (événements), fm_tickets (billets). Dashboard : menu « Événements & billets » (directrice et censeur : créer/modifier/fermer/supprimer, voir les ventes ; sécurité : contrôle des billets par référence).
+- Couleurs : bleu profond (en-tête) > blanc / ciel en alternance > bleu vif (appel à l'action). Jaune et rouge servent seulement d'accents.
