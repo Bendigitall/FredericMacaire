@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Espace enseignants | Frédéric Macaire</title><script src="assets/js/gate.js" data-zone="ens"></script>
+<style>body{font-family:sans-serif;max-width:620px;margin:auto;padding:20px;color:#14213d;background:#fff}h1{color:#0b2a5b}input,select,button{width:100%;box-sizing:border-box;padding:11px;margin:5px 0;font-size:16px}button{background:#0b2a5b;color:#fff;border:0;border-radius:8px}li{margin:8px 0}</style></head><body>
+<a href="index.html">← Accueil</a><h1>Espace enseignants</h1><p id="msg" role="status"></p>
+<div id="auth"><form id="login"><h2>Connexion</h2><input name="email" type="email" placeholder="E-mail" required><input name="mdp" type="password" placeholder="Mot de passe" required><button>Se connecter</button></form>
+<form id="inscrire"><h2>Créer un compte</h2><input name="nom" placeholder="Nom et prénoms" required><input name="email" type="email" placeholder="E-mail" required><input name="mdp" type="password" minlength="8" placeholder="Mot de passe (8 caractères min.)" required><button>Créer mon compte</button></form></div>
+<div id="espace" hidden><h2 id="nom"></h2><form id="envoyer"><select name="classe" required><option value="">Classe</option></select><input name="matiere" placeholder="Matière" required><select name="devoir"><option>1er devoir – 1er semestre</option><option>2e devoir – 1er semestre</option><option>1er devoir – 2e semestre</option><option>2e devoir – 2e semestre</option></select><input name="fichier" type="file" accept=".pdf,.doc,.docx,.odt,.jpg,.jpeg,.png" required><button>Envoyer l’épreuve</button></form><h3>Mes envois</h3><ul id="liste"></ul><button id="out">Se déconnecter</button></div>
+<script>
+var $=function(i){return document.getElementById(i)};
+['6e','5e','4e','3e','2nde','1re','Terminale'].forEach(function(c){$('envoyer').classe.add(new Option(c))});
+function show(j){$('auth').hidden=true;$('espace').hidden=false;$('nom').textContent=j.nom;$('liste').replaceChildren.apply($('liste'),j.epr.map(function(e){var l=document.createElement('li');l.textContent=e.classe+' · '+e.matiere+' · '+e.devoir+' · '+e.date+(e.recu?' — reçue ✓':' — envoyée');return l}))}
+function fail(x){$('msg').textContent=x.message;scrollTo(0,0)}
+['login','inscrire','envoyer'].forEach(function(id){$(id).onsubmit=function(ev){ev.preventDefault();var f=ev.target;fmApi(id,new FormData(f)).then(function(j){f.reset();$('msg').textContent=id==='envoyer'?'Épreuve envoyée.':'';return id==='envoyer'?j:fmApi('miennes')}).then(show).catch(fail)}});
+$('out').onclick=function(){fmApi('sortir').then(function(){location.reload()})};
+fmApi('miennes').then(show).catch(function(){});
+</script></body></html>

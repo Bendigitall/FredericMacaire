@@ -1,0 +1,7 @@
+(function(){var s=document.currentScript,z=s.dataset.zone,api=new URL('../../api/index.php',s.src).href;
+window.fmApi=function(a,d){var f=d instanceof FormData?d:new URLSearchParams(d||{});return fetch(api+'?a='+a,{method:'POST',headers:{'X-FM':'1'},body:f}).then(function(r){return r.json().then(function(j){if(!r.ok)throw Error(j.erreur);return j})})};
+var h=document.documentElement;h.style.visibility='hidden';
+function ask(){var d=document.createElement('div');d.style.cssText='visibility:visible;position:fixed;inset:0;z-index:2147483647;background:#0b2a5b;display:flex;align-items:center;justify-content:center;font-family:sans-serif';
+d.innerHTML='<form style="background:#fff;color:#111;padding:28px;border-radius:14px;width:min(90%,340px)"><h2 style="margin:0 0 12px;color:#0b2a5b">Code d’accès</h2><p>Saisissez le code remis par l’établissement.</p><input type="password" required style="width:100%;box-sizing:border-box;padding:11px;margin:8px 0"><p role="alert" style="color:#c00"></p><button style="padding:11px 20px">Valider</button> <a href="'+new URL('../../index.html',s.src).href+'">Accueil</a></form>';
+h.appendChild(d);d.querySelector('form').onsubmit=function(e){e.preventDefault();fmApi('code',{zone:z,code:d.querySelector('input').value.trim()}).then(function(){d.remove();h.style.visibility=''}).catch(function(x){d.querySelector('[role=alert]').textContent=x instanceof SyntaxError||x instanceof TypeError?'Serveur PHP introuvable.':x.message})}}
+fmApi('acces',{zone:z}).then(function(j){j.ok?h.style.visibility='':ask()}).catch(ask)})();
