@@ -1,0 +1,226 @@
+/* =====================================================================
+   Complexe Scolaire Frédéric Macaire — motion design & liquid glass
+   ===================================================================== */
+:root{
+  --fm-blue:#1450dd; --fm-navy:#0b2b77; --fm-deep:#082058;
+  --fm-yellow:#f2b705; --fm-red:#d2093c;
+  --fm-ease:cubic-bezier(.2,.75,.2,1); --fm-ease-io:cubic-bezier(.77,0,.18,1);
+}
+html{scroll-behavior:smooth}
+#loader-inner,#echooling-load{display:none!important}
+
+/* ---------- barre de progression du scroll ---------- */
+#fm-progress{position:fixed;left:0;top:0;height:4px;width:100%;z-index:100002;pointer-events:none;
+  transform-origin:0 50%;transform:scaleX(var(--sp,0));
+  background:linear-gradient(90deg,var(--fm-blue) 0 55%,var(--fm-yellow) 55% 78%,var(--fm-red) 78%);
+  box-shadow:0 0 14px rgba(20,80,221,.6)}
+
+/* ---------- transitions entre pages ---------- */
+#fm-trans{position:fixed;inset:0;z-index:100001;pointer-events:none;display:flex;visibility:hidden}
+#fm-trans .p{position:relative;flex:1;transform:scaleY(0);transform-origin:50% 100%;
+  background:linear-gradient(180deg,#1450dd 0%,#0b2b77 100%);will-change:transform}
+#fm-trans .p::before{content:"";position:absolute;left:0;right:-1px;top:0;height:7px;
+  background:linear-gradient(90deg,var(--fm-yellow),var(--fm-red))}
+#fm-trans .p:nth-child(even){background:linear-gradient(180deg,#0b2b77,#082058)}
+#fm-trans .lg{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;opacity:0;
+  scale:.7;transition:opacity .2s .12s,scale .4s var(--fm-ease) .1s;filter:drop-shadow(0 10px 30px rgba(0,0,0,.35))}
+.fm-leave #fm-trans,.fm-cover #fm-trans,.fm-out #fm-trans{visibility:visible}
+.fm-leave #fm-trans .p{transform:scaleY(1);transition:transform .38s var(--fm-ease-io) calc(var(--i)*30ms)}
+.fm-leave #fm-trans .lg,.fm-cover #fm-trans .lg{opacity:1;scale:1}
+.fm-cover #fm-trans .p{transform:scaleY(1);transition:none;animation:fm-failsafe 0s 3.2s forwards}
+.fm-out #fm-trans .p{transform:scaleY(0);transform-origin:50% 0;transition:transform .5s var(--fm-ease-io) calc(var(--i)*35ms)}
+.fm-out #fm-trans .lg{opacity:0;scale:1.25;transition:opacity .2s,scale .4s}
+@keyframes fm-failsafe{to{transform:scaleY(0)}}
+
+/* ---------- intro d'ouverture ---------- */
+#fm-intro{position:fixed;inset:0;z-index:100003;overflow:hidden;display:grid;place-items:center;color:#fff;
+  background:radial-gradient(120% 90% at 20% 10%,#1450dd 0%,#0b2b77 55%,#061742 100%);
+  clip-path:circle(150% at 50% 50%);animation:fm-intro-fail 0s 8s forwards}
+.fm-no-intro #fm-intro{display:none}
+html.fm-intro-on{overflow:hidden}
+#fm-intro.fm-exit{clip-path:circle(0% at 50% 50%);transition:clip-path .45s var(--fm-ease-io)}
+#fm-intro.fm-exit .ct{scale:1.15;opacity:0;transition:scale .8s,opacity .5s}
+@keyframes fm-intro-fail{to{visibility:hidden}}
+#fm-intro .ct{position:relative;text-align:center;padding:0 20px;z-index:2}
+#fm-intro .mk{position:relative;width:min(36vw,190px);aspect-ratio:1;margin:0 auto 26px}
+#fm-intro .mk img{position:absolute;inset:11%;width:78%;height:78%;object-fit:contain;border-radius:50%;
+  opacity:0;scale:.6;filter:blur(12px);background:rgba(255,255,255,.08);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 18px 50px rgba(0,0,0,.35)}
+#fm-intro .mk svg{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg}
+#fm-intro .mk .r{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:0 600;transform-origin:50% 50%}
+#fm-intro .mk .r1{stroke:#fff}
+#fm-intro .mk .r2{stroke:var(--fm-yellow);rotate:120deg}
+#fm-intro .mk .r3{stroke:var(--fm-red);rotate:240deg}
+#fm-intro .t1{font-size:clamp(12px,2.4vw,17px);letter-spacing:.42em;text-transform:uppercase;font-weight:700;
+  color:var(--fm-yellow);overflow:hidden}
+#fm-intro .t2{font-size:clamp(34px,8.4vw,84px);line-height:1.04;font-weight:800;margin:10px 0 14px;color:#fff;letter-spacing:-.01em}
+#fm-intro .t3{font-size:clamp(12px,2.2vw,16px);letter-spacing:.3em;text-transform:uppercase;opacity:.85}
+#fm-intro .ch{display:inline-block;opacity:0;translate:0 70%;filter:blur(10px);rotate:6deg}
+#fm-intro .t1 .ch{translate:0 110%}
+#fm-intro .t3{opacity:0;translate:0 14px}
+#fm-intro .pg{position:absolute;left:50%;bottom:9vh;width:min(260px,56vw);height:3px;margin-left:calc(min(260px,56vw)/-2);
+  background:rgba(255,255,255,.18);border-radius:3px;overflow:hidden;z-index:2}
+#fm-intro .pg i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--fm-yellow),#fff,var(--fm-red))}
+#fm-intro.go .mk img{opacity:1;scale:1;filter:none;transition:opacity .4s .05s,scale .6s var(--fm-ease) .05s,filter .4s .05s}
+#fm-intro.go .mk .r{animation:fm-ring .8s var(--fm-ease-io) 0s forwards}
+#fm-intro.go .mk svg{animation:fm-spin 6s linear infinite}
+#fm-intro.go .ch{opacity:1;translate:0 0;filter:none;rotate:0deg;
+  transition:opacity .35s var(--fm-ease),translate .45s var(--fm-ease),filter .4s,rotate .45s var(--fm-ease);transition-delay:calc(.25s + var(--i)*14ms)}
+#fm-intro.go .t1 .ch{transition-delay:calc(.1s + var(--i)*12ms)}
+#fm-intro.go .t3{opacity:.85;translate:0 0;transition:opacity .4s .6s,translate .4s .6s}
+#fm-intro.go .pg i{transform:scaleX(1);transition:transform 1.2s cubic-bezier(.45,.05,.2,1)}
+@keyframes fm-ring{to{stroke-dasharray:178 600}}
+@keyframes fm-spin{to{rotate:270deg}}
+
+/* ---------- orbes « liquid glass » ---------- */
+.fm-orb{position:absolute;display:block;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.7),rgba(255,255,255,.16) 30%,rgba(255,255,255,.05) 58%,rgba(255,255,255,0) 72%);
+  box-shadow:inset 0 0 26px rgba(255,255,255,.35),inset 10px 16px 36px rgba(255,255,255,.22),
+    inset -14px -20px 40px rgba(20,80,221,.28),0 24px 60px rgba(6,23,66,.25);
+  -webkit-backdrop-filter:blur(5px) saturate(170%);backdrop-filter:blur(5px) saturate(170%);
+  animation:fm-float var(--t,11s) ease-in-out infinite,fm-morph calc(var(--t,11s)*1.3) ease-in-out infinite}
+.fm-orb.y{box-shadow:inset 0 0 26px rgba(255,255,255,.4),inset 10px 16px 36px rgba(255,255,255,.25),
+    inset -14px -20px 40px rgba(242,183,5,.4),0 24px 60px rgba(6,23,66,.2)}
+.fm-orb.r{box-shadow:inset 0 0 26px rgba(255,255,255,.4),inset 10px 16px 36px rgba(255,255,255,.25),
+    inset -14px -20px 40px rgba(210,9,60,.35),0 24px 60px rgba(6,23,66,.2)}
+#fm-intro .fm-orb{z-index:1}
+@keyframes fm-float{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(14px,-26px,0) rotate(8deg)}}
+@keyframes fm-morph{0%,100%{border-radius:58% 42% 55% 45%/48% 56% 44% 52%}
+  33%{border-radius:42% 58% 46% 54%/55% 42% 58% 45%}66%{border-radius:52% 48% 60% 40%/42% 58% 42% 58%}}
+.hr-full>.fm-orb,.cssr>.fm-orb,.breadcrumbs-single>.fm-orb{z-index:2}
+.cssr{position:relative;overflow:hidden}
+
+/* ---------- verre liquide ---------- */
+#reactheme-header .menu-area,#reactheme-header .menu-sticky.sticky .menu-area,#reactheme-header .menu-sticky .menu-area{
+  background:rgba(255,255,255,.68)!important;-webkit-backdrop-filter:blur(22px) saturate(185%);backdrop-filter:blur(22px) saturate(185%);
+  border-bottom:1px solid rgba(255,255,255,.65);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(20,80,221,.08),0 10px 34px rgba(8,32,88,.12)!important}
+#reactheme-header .menu-sticky.sticky .menu-area{background:rgba(255,255,255,.58)!important}
+.hr-qg{background:rgba(255,255,255,.58)!important;-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.25),0 24px 60px rgba(8,32,88,.3)!important}
+.hr-b a.o{background:rgba(255,255,255,.12)!important;-webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 24px rgba(0,0,0,.18)}
+.cssr .chip,#cssr-row>*{-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06),0 14px 36px rgba(4,16,48,.28)!important;
+  position:relative;overflow:hidden}
+/* reflet qui suit le pointeur */
+.fm-glass::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .35s;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),rgba(255,255,255,0) 62%)}
+.fm-glass:hover::after{opacity:.55}
+.hr-qg a{position:relative}
+.hr-qg a:hover{background:rgba(255,255,255,.35)}
+
+/* boutons : éclat liquide */
+.hr-b a,a.m,a.o{position:relative;overflow:hidden;transition:transform .35s var(--fm-ease),box-shadow .35s,background .35s}
+.hr-b a::after,a.m::after,a.o::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .8s var(--fm-ease)}
+.hr-b a:hover::after,a.m:hover::after,a.o:hover::after{left:130%}
+.hr-b a:hover,a.m:hover,a.o:hover{box-shadow:0 14px 34px rgba(8,32,88,.3)}
+
+/* menu : soulignement qui se dessine */
+#reactheme-header .menu-area .navbar ul.nav-menu>li>a,.reactheme-menu li>a{
+  background:linear-gradient(90deg,var(--fm-yellow),var(--fm-red)) no-repeat 0 100%/0 3px;transition:background-size .45s var(--fm-ease),color .3s}
+#reactheme-header .menu-area .navbar ul.nav-menu>li>a:hover,#reactheme-header .menu-area .navbar ul.nav-menu>li.current-menu-item>a{background-size:100% 3px}
+
+/* ---------- héros : zoom Ken Burns + scrub ---------- */
+.hr-full{--hp:0}
+.hr-s{isolation:isolate}
+.hr-bg{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;scale:calc(1 + var(--hp)*.2);transform-origin:50% 40%}
+.hr-s.on .hr-bg{animation:fm-kb 11s ease-out both}
+@keyframes fm-kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+.hr-s .hr-c{translate:0 calc(var(--hp)*-70px)}
+.hr-s.on .hr-k,.hr-s.on h1,.hr-s.on h2,.hr-s.on p,.hr-s.on .hr-b{animation:fm-up 1s var(--fm-ease) both}
+.hr-s.on h1,.hr-s.on h2{animation-delay:.12s}.hr-s.on p{animation-delay:.26s}.hr-s.on .hr-b{animation-delay:.4s}
+@keyframes fm-up{from{opacity:0;translate:0 34px;filter:blur(8px)}to{opacity:1;translate:0 0;filter:none}}
+.breadcrumbs-single{background-position:center calc(45% + var(--bp,0)*40%)!important;overflow:hidden;position:relative}
+.breadcrumbs-single .container{translate:0 calc(var(--bp,0)*38px);opacity:calc(1 - var(--bp,0)*.9)}
+
+/* ---------- révélations au scroll ---------- */
+html.fm-js .fm-rv{opacity:0;translate:0 44px;filter:blur(7px);
+  transition:opacity .95s var(--fm-ease) var(--d,0s),translate .95s var(--fm-ease) var(--d,0s),filter .95s var(--fm-ease) var(--d,0s),scale .95s var(--fm-ease) var(--d,0s)!important}
+html.fm-js .fm-rv[data-fm=left]{translate:-60px 0}
+html.fm-js .fm-rv[data-fm=right]{translate:60px 0}
+html.fm-js .fm-rv[data-fm=zoom]{translate:0 0;scale:.86}
+html.fm-js .fm-rv[data-fm=img]{translate:0 30px;scale:.9}
+html.fm-js .fm-rv.fm-in{opacity:1;translate:0 0;scale:1;filter:none}
+.fm-words .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.fm-words .w>i{display:inline-block;font-style:inherit;translate:0 112%;rotate:4deg;transform-origin:0 100%;
+  transition:translate .95s var(--fm-ease) calc(var(--i)*70ms),rotate .95s var(--fm-ease) calc(var(--i)*70ms)}
+.fm-words.fm-in .w>i{translate:0 0;rotate:0deg}
+.fm-zoomimg{will-change:scale;scale:1.16}
+
+/* ---------- finitions ---------- */
+.fm-lift{transition:translate .45s var(--fm-ease),box-shadow .45s}
+@media (max-width:767px){
+  .fm-orb{opacity:.7}.fm-orb.big{display:none}
+  #fm-intro .t3{letter-spacing:.18em}
+}
+@media (prefers-reduced-motion:reduce){
+  #fm-intro,#fm-trans,#fm-progress{display:none!important}
+  html{scroll-behavior:auto}.fm-orb{animation:none}
+  html.fm-js .fm-rv,.fm-words .w>i{opacity:1!important;translate:none!important;scale:none!important;filter:none!important;rotate:none!important;transition:none!important}
+  .hr-s.on,.hr-s.on *,.hr-s.on .hr-bg{animation:none!important}
+}
+
+/* ---------- bouton retour en haut : rond, verre liquide ---------- */
+#top-to-bottom{width:52px!important;height:52px!important;border-radius:50%!important;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.55)!important;overflow:hidden;
+  background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,0) 45%),#1450dd!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -6px 14px rgba(8,32,88,.35),0 12px 28px rgba(8,32,88,.35)!important;
+  transition:transform .35s var(--fm-ease),box-shadow .35s}
+#top-to-bottom:hover{transform:translateY(-4px) scale(1.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -6px 14px rgba(8,32,88,.35),0 18px 36px rgba(8,32,88,.45)!important}
+#top-to-bottom i{background:transparent!important;border:0!important;width:auto!important;height:auto!important;line-height:1!important;font-size:22px;color:#fff!important;margin:0!important;padding:0!important}
+
+/* ---------- correctifs mobile : bandeau d'accueil et cartes sous l'en-tête ---------- */
+.hr{margin-top:-10px;margin-bottom:-10px}
+@media (max-width:860px){
+  .hr-full{height:clamp(600px,88vh,740px)}
+  .hr-s .hr-c{padding:0 22px 104px!important;justify-content:center}
+  .hr-c h1,.hr-c h2{font-size:clamp(30px,8.6vw,42px)}
+  .hr-c p{font-size:16px;line-height:1.6;margin-bottom:24px}
+  .hr-k{font-size:12px;padding:6px 14px;margin-bottom:16px}
+  .hr-b a{padding:13px 26px;font-size:15px}
+  .hr-dots{bottom:72px!important;padding:0 22px!important;left:0!important;transform:none!important}
+  .hr-q{margin-top:-40px!important;padding:0 16px!important}
+  .hr-qg a{padding:16px 18px!important;gap:14px!important}
+  .hr-qg .hr-qi{width:52px!important;height:52px!important;font-size:22px!important;border-radius:14px!important}
+  .hr-qg b{font-size:16px!important}
+  .hr-qg span{font-size:13.5px!important;line-height:1.35}
+  .fm-orb.big{display:none}
+}
+
+/* tablette : marges du bandeau + bouton fermer du menu lisible */
+@media (max-width:1100px){
+  .hr-c{padding-left:32px!important;padding-right:32px!important}
+}
+@media (max-width:860px){
+  .hr-c{padding-left:22px!important;padding-right:22px!important}
+}
+.close-button .hamburger1,.close-button .hamburger3{background:#fff!important}
+.nav-link-container .close-button span,.sidenav .nav-menu-link span{background-color:#fff!important;border-color:#fff!important}
+.nav-link-container .close-button span:before,.nav-link-container .close-button span:after{background-color:#fff!important}
+
+/* une seule barre de défilement : seul html défile, body ne crée plus sa propre barre */
+html{overflow-x:hidden;overflow-y:auto}
+html body{overflow:visible!important;overflow-x:clip!important;height:auto!important;min-height:0}
+
+/* ===== transition de page : rideau unique, fluide, avec logo ===== */
+#fm-trans{display:block!important;position:fixed;inset:0;z-index:100001;pointer-events:none;visibility:hidden;
+  background:radial-gradient(90% 70% at 50% 40%,#1b5fff 0%,#1450dd 38%,#0b2b77 100%);
+  clip-path:inset(100% 0 0 0);transition:clip-path .36s cubic-bezier(.65,0,.25,1)}
+#fm-trans .p{display:none!important}
+#fm-trans:before,#fm-trans:after{content:"";position:absolute;left:50%;top:50%;border-radius:50%;translate:-50% -50%;pointer-events:none}
+#fm-trans:before{width:150px;height:150px;border:3px solid rgba(255,255,255,.18);border-top-color:#f2b705;border-right-color:#d2093c;animation:fm-sp .9s linear infinite}
+#fm-trans:after{width:210px;height:210px;border:1px solid rgba(255,255,255,.14)}
+#fm-trans .lg{display:block!important;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:#fff;padding:3px;object-fit:contain}
+.fm-leave #fm-trans{visibility:visible;clip-path:inset(0)}
+.fm-cover #fm-trans{visibility:visible;clip-path:inset(0);transition:none;animation:fm-fo 0s 2.5s forwards}
+.fm-out #fm-trans{visibility:visible;clip-path:inset(0 0 100% 0);transition:clip-path .5s cubic-bezier(.65,0,.25,1)}
+@keyframes fm-fo{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+@keyframes fm-sp{to{rotate:360deg}}
+
+/* bouton menu : aucune animation */
+ul.offcanvas-icon a.nav-menu-link,ul.offcanvas-icon a.nav-menu-link *,ul.offcanvas-icon a.nav-menu-link:before,ul.offcanvas-icon a.nav-menu-link:after{transition:none!important;animation:none!important}
+#fm-mnav{transition-duration:.12s!important}
